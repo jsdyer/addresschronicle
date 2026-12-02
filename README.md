@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Start with a street such as Granville or Barrington, then add a number or surname. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence.
+Trace Vancouver City Hall from heritage building 1697 to parcel 014-570-505. Compare two assessment years, with separate land and improvement figures and an official source for each year.
 <!-- /coolcode:guide -->
 
 ## Current collection
@@ -62,3 +63,9 @@ Commit config and generated `web/data/` together, then push to `main`. Alternati
 Queries stay in memory and are not sent to Internet Archive. Local searches only request public index files from this site. Excerpts are stored only when explicitly saved, under `coolcode:addresschronicle:evidence`. **Clear saved evidence** removes them. Opening a scan visits Internet Archive; copy/export actions stay local. No account, API key, Worker route or server installation is required.
 
 Python 3.12+ and Node 24+ run collection/tests/build. The app has no runtime package dependencies. CI checks the browser workflow, persistence, export, safe text and mobile layout at a project subpath. Only `dist/` is deployed; do not commit it or add a CNAME. The main catalogue record is `tool.json`; homepage, sitemap and watchdog registrations remain a separate integration step, not implied by successful app publication.
+
+### Vancouver City Hall parcel profile
+
+[Open the parcel history](https://coolcode.ca/addresschronicle/vancouver-city-hall/). The profile pairs municipal heritage building 1697 with the separately verified single LAND parcel 014-570-505, folio 670170070000. Annual figures are current land and improvement assessments in nominal CAD. The check enforces both civic-address variants, the building identity and the tax-roll keys. Other same-address listings, strata lots and directory scans require their own evidence.
+
+The existing monthly workflow runs `python3 scripts/city_hall.py` against the City of Vancouver’s four property tax report editions (2006–2010, 2011–2015, 2016–2019, and current) plus Heritage Sites. Each year's observation carries its exact API query. The public `data/city-hall.json` has the retrieval clock, distinct from assessment year and the heritage record's own update date. To add another building, verify both source identifiers and exact civic forms first, then add its checks and a distinct canonical result. Duplicate years, ambiguous matches and lost historical years require review before deployment.

@@ -1,7 +1,7 @@
 {
   "id": "addresschronicle",
   "title": "Address Chronicle",
-  "description": "Search historical Vancouver and Halifax directories by address, street, person or business, with original scanned-page citations.",
+  "description": "Search historical Vancouver and Halifax directories and trace Vancouver City Hall’s parcel assessments and heritage record.",
   "category": "places",
   "tags": [
     "history",
@@ -18,6 +18,16 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Page-indexed Internet Archive OCR from selected historical Vancouver and Halifax directories;monthly source checks."
+    "detail": "Historical Vancouver and Halifax directory indexes come from Internet Archive. Vancouver Open Data supplies the City Hall parcel assessments and heritage building record.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/addresschronicle/data/city-hall.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "City Hall parcel checked"
+      }
+    ]
   }
 }

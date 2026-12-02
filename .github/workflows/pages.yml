@@ -29,6 +29,9 @@ jobs:
       - name: Check archive sources and rebuild page indexes
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python3 scripts/refresh.py
+      - name: City Hall parcel checked
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/city_hall.py
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder

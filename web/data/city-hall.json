@@ -1,0 +1,186 @@
+{
+  "checked_at": "2026-12-02T08:53:32+00:00",
+  "pid": "014-570-505",
+  "folio": "670170070000",
+  "heritage": {
+    "id": "1697",
+    "buildingnamespecifics": "Vancouver City Hall",
+    "streetname": "W 12TH AV",
+    "streetnumber": "453",
+    "evaluationgroup": "A",
+    "status": "Active",
+    "municipaldesignationm": "Yes",
+    "dateoflastupdate": "2020-09-18T17:18:45+00:00"
+  },
+  "heritage_url": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/heritage-sites/records?where=id%3D%271697%27&limit=100",
+  "years": [
+    {
+      "year": "2006",
+      "report": "2006",
+      "built": null,
+      "land": 52937000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2006-2010/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272006%27&limit=100"
+    },
+    {
+      "year": "2007",
+      "report": "2007",
+      "built": null,
+      "land": 28875000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2006-2010/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272007%27&limit=100"
+    },
+    {
+      "year": "2008",
+      "report": "2008",
+      "built": null,
+      "land": 45510000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2006-2010/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272008%27&limit=100"
+    },
+    {
+      "year": "2009",
+      "report": "2009",
+      "built": null,
+      "land": 45510000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2006-2010/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272009%27&limit=100"
+    },
+    {
+      "year": "2010",
+      "report": "2010",
+      "built": null,
+      "land": 43614000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2006-2010/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272010%27&limit=100"
+    },
+    {
+      "year": "2011",
+      "report": "2011",
+      "built": null,
+      "land": 51733000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2011-2015/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272011%27&limit=100"
+    },
+    {
+      "year": "2012",
+      "report": "2012",
+      "built": null,
+      "land": 57481000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2011-2015/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272012%27&limit=100"
+    },
+    {
+      "year": "2013",
+      "report": "2013",
+      "built": null,
+      "land": 57481000,
+      "improvements": 14256000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2011-2015/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272013%27&limit=100"
+    },
+    {
+      "year": "2014",
+      "report": "2014",
+      "built": null,
+      "land": 59223000,
+      "improvements": 13971000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2011-2015/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272014%27&limit=100"
+    },
+    {
+      "year": "2015",
+      "report": "2015",
+      "built": null,
+      "land": 71415000,
+      "improvements": 13971000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2011-2015/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272015%27&limit=100"
+    },
+    {
+      "year": "2016",
+      "report": "2016",
+      "built": null,
+      "land": 99285000,
+      "improvements": 13971000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2016-2019/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272016%27&limit=100"
+    },
+    {
+      "year": "2017",
+      "report": "2017",
+      "built": null,
+      "land": 116722000,
+      "improvements": 13971000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2016-2019/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272017%27&limit=100"
+    },
+    {
+      "year": "2018",
+      "report": "2018",
+      "built": null,
+      "land": 143658000,
+      "improvements": 13971000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2016-2019/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272018%27&limit=100"
+    },
+    {
+      "year": "2019",
+      "report": "2019",
+      "built": "1936",
+      "land": 158023000,
+      "improvements": 17128000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report-2016-2019/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272019%27&limit=100"
+    },
+    {
+      "year": "2020",
+      "report": "2020",
+      "built": "1936",
+      "land": 134679000,
+      "improvements": 16325000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272020%27&limit=100"
+    },
+    {
+      "year": "2021",
+      "report": "2021",
+      "built": "1936",
+      "land": 120313000,
+      "improvements": 15869000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272021%27&limit=100"
+    },
+    {
+      "year": "2022",
+      "report": "2022",
+      "built": "1936",
+      "land": 127496000,
+      "improvements": 15378000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272022%27&limit=100"
+    },
+    {
+      "year": "2023",
+      "report": "2023",
+      "built": "1936",
+      "land": 127496000,
+      "improvements": 15888000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272023%27&limit=100"
+    },
+    {
+      "year": "2024",
+      "report": "2024",
+      "built": "1936",
+      "land": 127496000,
+      "improvements": 16551000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272024%27&limit=100"
+    },
+    {
+      "year": "2025",
+      "report": "2025",
+      "built": "1936",
+      "land": 131087000,
+      "improvements": 15470000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272025%27&limit=100"
+    },
+    {
+      "year": "2026",
+      "report": "2026",
+      "built": "1936",
+      "land": 44893000,
+      "improvements": 14917000,
+      "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-tax-report/records?where=pid%3D%27014-570-505%27+and+tax_assessment_year%3D%272026%27&limit=100"
+    }
+  ]
+}

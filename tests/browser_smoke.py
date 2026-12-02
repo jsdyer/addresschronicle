@@ -1,6 +1,7 @@
 """Exercise the built starter at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 import shutil
 import tempfile
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -56,6 +57,19 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
+                probe = browser.new_page(viewport={"width":390,"height":844})
+                probe.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                probe.get_by_role("link",name="Vancouver City Hall assessments",exact=True).click()
+                assert probe.locator('link[rel="canonical"]').get_attribute("href").endswith("/vancouver-city-hall/")
+                probe.locator('#from').select_option('2025')
+                probe.locator('#to').select_option('2006')
+                assert 'Change from 2025 to 2006' in probe.locator('#change').inner_text()
+                assert 'to=2006' in probe.url
+                assert probe.locator('tbody tr').count() >= 21
+                assert '014-570-505' in probe.locator('main').inner_text()
+                assert probe.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                probe.screenshot(path=str(ROOT / "browser-checks" / "vancouver-city-hall-mobile.png"))
+                probe.close()
                 browser.close()
             print("Browser checks passed: subpath, real directory searches, exact scan, saved evidence, CSV and mobile layout")
         finally:
