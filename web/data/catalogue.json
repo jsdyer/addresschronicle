@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+  "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
   "volumes": [
     {
       "id": "31383021405025",
@@ -16,7 +16,7 @@
       "source_volume": null,
       "contributor": "Vancouver Public Library",
       "rights_statement": "No Known Copyright",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "34e16704f34c8bc463e1660b749a39cdc5ef71deb71207ec1bcc215152023ffc",
       "source_bytes": 1328753,
       "page_count": 140,
@@ -41,7 +41,7 @@
       "source_volume": "1922",
       "contributor": "Toronto Public Library: Research and Reference Libraries",
       "rights_statement": "NOT_IN_COPYRIGHT",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "53904c93d4d7de586ecc709bd0b662ca21d4642421b0f5efa118973de552b551",
       "source_bytes": 104941480,
       "page_count": 1268,
@@ -105,7 +105,7 @@
       "source_volume": null,
       "contributor": "Canadiana.org",
       "rights_statement": "Consult the source item;historical publication indexed for research.",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "30c88c4e868c8ccf7ef5a98b45bbc858627a81ee43fab639145aaf492a89cc98",
       "source_bytes": 7065362,
       "page_count": 182,
@@ -137,7 +137,7 @@
       "source_volume": null,
       "contributor": "Canadiana.org",
       "rights_statement": "Consult the source item;historical publication indexed for research.",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "e718434023afa322c17c7389d7c79d681dc8d870cbca9f4a81df033a4076359f",
       "source_bytes": 7553660,
       "page_count": 201,
@@ -169,7 +169,7 @@
       "source_volume": null,
       "contributor": "Canadiana.org",
       "rights_statement": "Consult the source item;historical publication indexed for research.",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "2d0a870bbe8dc62a0f34e5edd6383d3f07c0a98e79df6d38dc91c0ed8727a674",
       "source_bytes": 7150127,
       "page_count": 197,
@@ -201,7 +201,7 @@
       "source_volume": null,
       "contributor": "Canadiana.org",
       "rights_statement": "Consult the source item;historical publication indexed for research.",
-      "retrieved_at": "2026-12-03T10:16:28.298521+00:00",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
       "source_sha256": "62a442759d2b665ffe70e1b3c8175da45591ac01ddd606aaf9455d3103c22351",
       "source_bytes": 4006650,
       "page_count": 136,
@@ -209,6 +209,239 @@
         {
           "path": "./data/volumes/cihm_08249-1.json",
           "page_count": 136
+        }
+      ]
+    },
+    {
+      "id": "cihm_36990",
+      "city": "Montréal",
+      "year": 1842,
+      "title": "The Montreal Directory, 1842–43",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes a trade index. Try Notre Dame booksellers. Four preliminary OCR leaves are outside the reader.",
+      "reviewed_scan": {
+        "leaf": 163,
+        "reader_index": 159,
+        "printed_page": "156"
+      },
+      "item_url": "https://archive.org/details/cihm_36990",
+      "ocr_url": "https://archive.org/download/cihm_36990/cihm_36990_djvu.xml",
+      "source_title": "The Montreal directory for 1842-3 [microform] : containing an alphabetical directory of the citizens generally, a classified business directory, and a supplementary directory of professional and business men in Chambly, La Prairie and St. Johns",
+      "source_catalogue_date": "1842",
+      "source_volume": null,
+      "contributor": "Canadiana.org",
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "26fe76cc506a1cbef3533e9a977ae362879a102810dee28740d89f4074f07cde",
+      "source_bytes": 5700894,
+      "page_count": 279,
+      "index_parts": [
+        {
+          "path": "./data/volumes/cihm_36990-1.json",
+          "page_count": 279
+        }
+      ]
+    },
+    {
+      "id": "cihm_36992",
+      "city": "Montréal",
+      "year": 1844,
+      "title": "The Montreal Directory, 1844–45",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes trade listings and advertisements. The printed street numbers belong to this edition.",
+      "reviewed_scan": {
+        "leaf": 212,
+        "reader_index": 208,
+        "printed_page": "203"
+      },
+      "item_url": "https://archive.org/details/cihm_36992",
+      "ocr_url": "https://archive.org/download/cihm_36992/cihm_36992_djvu.xml",
+      "source_title": "The Montreal directory for 1844-5 [microform] : containing, first, an alphabetical directory of the citizens generally, second, a classified business directory, in which the names of subscribers are arranged under their proper business heads, and, third, a directory to the assurance companies, banks ... in the city",
+      "source_catalogue_date": "1844",
+      "source_volume": null,
+      "contributor": "Canadiana.org",
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "af7ea926c4bfa58bab10d66485b85b0e88cb8924cec097ce3d082ac233f6fedd",
+      "source_bytes": 6851165,
+      "page_count": 299,
+      "index_parts": [
+        {
+          "path": "./data/volumes/cihm_36992-1.json",
+          "page_count": 299
+        }
+      ]
+    },
+    {
+      "id": "cihm_32439",
+      "city": "Toronto",
+      "year": 1868,
+      "title": "C. E. Anderson & Co.’s Toronto City Directory, 1868–69",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Street and business listings include King Street East. Some scans show part of the facing page.",
+      "reviewed_scan": {
+        "leaf": 130,
+        "reader_index": 126,
+        "printed_page": "95"
+      },
+      "item_url": "https://archive.org/details/cihm_32439",
+      "ocr_url": "https://archive.org/download/cihm_32439/cihm_32439_djvu.xml",
+      "source_title": "C.E. Anderson & Co.'s Toronto city directory for 1868-9 [microform] : containing a complete street directory, an alphabetical directory of the citizens, a subscriber's business classification and an appendix of useful information",
+      "source_catalogue_date": "1868",
+      "source_volume": null,
+      "contributor": "Canadiana.org",
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "9a4b6348cf0523b0bc16c495697db85b739674e1d92bb769f96c096c584c3224",
+      "source_bytes": 21827451,
+      "page_count": 443,
+      "index_parts": [
+        {
+          "path": "./data/volumes/cihm_32439-1.json",
+          "page_count": 227
+        },
+        {
+          "path": "./data/volumes/cihm_32439-2.json",
+          "page_count": 168
+        },
+        {
+          "path": "./data/volumes/cihm_32439-3.json",
+          "page_count": 48
+        }
+      ]
+    },
+    {
+      "id": "torontodirec00midiuoft",
+      "city": "Toronto",
+      "year": 1900,
+      "title": "The Toronto City Directory, 1900",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes street listings and advertisements. Some archive page labels differ from the print, so check the scan.",
+      "reviewed_scan": {
+        "leaf": 142,
+        "reader_index": 142,
+        "printed_page": "165"
+      },
+      "omit_catalogue_labels": true,
+      "item_url": "https://archive.org/details/torontodirec00midiuoft",
+      "ocr_url": "https://archive.org/download/torontodirec00midiuoft/torontodirec00midiuoft_djvu.xml",
+      "source_title": "The Toronto City Directory 1900",
+      "source_catalogue_date": "1900",
+      "source_volume": null,
+      "contributor": "Toronto Public Library : Toronto Reference Library",
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "7221b81b100d542ab2255d4d9b463b5e07250aa1b383adbfc0e9048270037e59",
+      "source_bytes": 113610616,
+      "page_count": 1066,
+      "index_parts": [
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-1.json",
+          "page_count": 110
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-2.json",
+          "page_count": 100
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-3.json",
+          "page_count": 105
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-4.json",
+          "page_count": 104
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-5.json",
+          "page_count": 104
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-6.json",
+          "page_count": 106
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-7.json",
+          "page_count": 107
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-8.json",
+          "page_count": 108
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-9.json",
+          "page_count": 118
+        },
+        {
+          "path": "./data/volumes/torontodirec00midiuoft-10.json",
+          "page_count": 104
+        }
+      ]
+    },
+    {
+      "id": "P000921-2-2",
+      "city": "Winnipeg",
+      "year": 1891,
+      "title": "Henderson’s Winnipeg City Directory, 1891",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes an index of old and new street names. The street section abbreviates some entries.",
+      "reviewed_scan": {
+        "leaf": 58,
+        "reader_index": 58,
+        "printed_page": "117"
+      },
+      "item_url": "https://archive.org/details/P000921-2-2",
+      "ocr_url": "https://archive.org/download/P000921-2-2/P000921-2-2_djvu.xml",
+      "source_title": "Henderson's Winnipeg City Directory (1891)",
+      "source_catalogue_date": "1891",
+      "source_volume": null,
+      "contributor": null,
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "5472dd7778a3721887b8f5c498ec357e531eaaa3da0c6c81f043635ad8ac8784",
+      "source_bytes": 8462710,
+      "page_count": 307,
+      "index_parts": [
+        {
+          "path": "./data/volumes/P000921-2-2-1.json",
+          "page_count": 295
+        },
+        {
+          "path": "./data/volumes/P000921-2-2-2.json",
+          "page_count": 12
+        }
+      ]
+    },
+    {
+      "id": "P000921-2-10",
+      "city": "Winnipeg",
+      "year": 1899,
+      "title": "Henderson’s Winnipeg City Directory, 1899",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes a street directory. More than one business can appear under the same number.",
+      "reviewed_scan": {
+        "leaf": 80,
+        "reader_index": 80,
+        "printed_page": "97"
+      },
+      "item_url": "https://archive.org/details/P000921-2-10",
+      "ocr_url": "https://archive.org/download/P000921-2-10/P000921-2-10_djvu.xml",
+      "source_title": "Henderson's Winnipeg City Directory (1899)",
+      "source_catalogue_date": "1899",
+      "source_volume": null,
+      "contributor": null,
+      "rights_statement": "Consult the source item;historical publication indexed for research.",
+      "retrieved_at": "2026-12-04T15:06:15.524880+00:00",
+      "source_sha256": "6a95cd1ecb0383000522f934c9e540891378ed3ce3f78934bc9edfac7e20a648",
+      "source_bytes": 13267619,
+      "page_count": 422,
+      "index_parts": [
+        {
+          "path": "./data/volumes/P000921-2-10-1.json",
+          "page_count": 297
+        },
+        {
+          "path": "./data/volumes/P000921-2-10-2.json",
+          "page_count": 125
         }
       ]
     }
@@ -233,9 +466,24 @@
       "city": "Halifax",
       "query": "Hollis",
       "label": "Hollis Street"
+    },
+    {
+      "city": "Montréal",
+      "query": "156 Notre Dame",
+      "label": "Montréal · 156 Notre Dame"
+    },
+    {
+      "city": "Toronto",
+      "query": "Adam Miller",
+      "label": "Toronto · Adam Miller"
+    },
+    {
+      "city": "Winnipeg",
+      "query": "Boyd baker",
+      "label": "Winnipeg · Boyd the baker"
     }
   ],
-  "search_note": "Street numbering,municipal boundaries and spelling changed. Match the original city heading and context; a missing OCR match does not establish that a person or business was absent.",
+  "search_note": "Street numbering, municipal boundaries and spelling changed. Match the original city heading and context; a missing OCR match does not establish that a person or business was absent.",
   "source": "Internet Archive digitized books and OCR",
-  "total_pages": 2124
+  "total_pages": 4940
 }

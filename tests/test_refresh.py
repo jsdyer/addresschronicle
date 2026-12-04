@@ -23,3 +23,16 @@ class RefreshTests(unittest.TestCase):
  def test_duplicate_or_path_identifiers_rejected(self):
   d=json.loads((Path(__file__).resolve().parents[1]/'config/collections.json').read_text());d['volumes'][0]['id']='../../etc/passwd'
   with self.assertRaises(ValueError):validate_config(d)
+
+class ReaderTests(unittest.TestCase):
+ def test_hidden_leaves_and_wrong_catalogue_labels(self):
+  from refresh import map_reader
+  pages=[dict(leaf=i,reader_index=i,printed_page='wrong') for i in range(100)]
+  data={'data':{'data':{'id':'directory'},'brOptions':{'data':[[{'leafNum':i}] for i in range(4,100)]}}}
+  volume=dict(id='directory',reviewed_scan=dict(leaf=10,reader_index=6,printed_page='7'),omit_catalogue_labels=True)
+  visible=map_reader(pages,data,volume)
+  self.assertEqual(len(visible),96)
+  self.assertEqual(visible[6],dict(leaf=10,reader_index=6,printed_page='7'))
+  self.assertNotIn('printed_page',visible[0])
+  data['data']['brOptions']['data'].pop(0)
+  with self.assertRaises(ValueError):map_reader(pages,data,volume)

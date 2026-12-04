@@ -10,7 +10,7 @@ import shutil
 import tempfile
 import time
 from urllib.error import HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -99,6 +99,44 @@ def parse_labels(path):
     return labels
 
 
+def map_reader(pages, reader, volume):
+    """Match OCR leaf IDs to the visible scan sequence, including blank pages."""
+    data = reader['data']
+    if data['data']['id'] != volume['id']:
+        raise ValueError('Wrong reader volume')
+    indices = {}
+    for spread in data['brOptions']['data']:
+        for image in spread:
+            leaf = image['leafNum']
+            if type(leaf) is not int or leaf < 0 or leaf in indices:
+                raise ValueError('Invalid or duplicate reader leaf')
+            indices[leaf] = len(indices)
+    check = volume['reviewed_scan']
+    if indices.get(check['leaf']) != check['reader_index']:
+        raise ValueError('Reviewed scan moved. Check the printed page before updating.')
+    visible = []
+    for page in pages:
+        if page['leaf'] not in indices:
+            continue
+        page['reader_index'] = indices[page['leaf']]
+        if volume.get('omit_catalogue_labels'):
+            page.pop('printed_page', None)
+        if page['leaf'] == check['leaf']:
+            page['printed_page'] = check['printed_page']
+        visible.append(page)
+    if not any(p['leaf'] == check['leaf'] for p in visible) or len(visible) < len(pages) * 0.95:
+        raise ValueError('Reviewed page missing or too many unmatched OCR leaves')
+    return visible
+
+
+def reader_url(meta, item):
+    host = meta['d1']
+    if not re.fullmatch(r'[a-z0-9.-]+[.]archive[.]org',host):
+        raise ValueError('Unexpected Internet Archive reader host')
+    return 'https://'+host+'/BookReader/BookReaderJSIA.php?'+urlencode(
+        dict(id=item,itemPath=meta['dir'],server=host,format='jsonp',subPrefix=item))
+
+
 def collect(config,stage):
     validate_config(config)
     retrieved=datetime.now(timezone.utc).isoformat()
@@ -125,6 +163,10 @@ def collect(config,stage):
                 labels=parse_labels(scan)
                 for p in pages:
                     if labels.get(p['leaf']):p['printed_page']=labels[p['leaf']]
+            if volume.get('reviewed_scan'):
+                reader = temp/'reader.json'
+                download(reader_url(meta,item),reader,8_000_000)
+                pages = map_reader(pages,json.loads(reader.read_text()),volume)
             publication={**volume,'item_url':f'https://archive.org/details/{item}','ocr_url':source_url,'source_title':metadata.get('title'),'source_catalogue_date':metadata.get('date'),'source_volume':metadata.get('volume'),'contributor':metadata.get('contributor'),'rights_statement':metadata.get('rights') or metadata.get('possible-copyright-status') or 'Consult the source item;historical publication indexed for research.','retrieved_at':retrieved,'source_sha256':digest,'source_bytes':size,'page_count':len(pages),'index_path':f'./data/volumes/{item}.json'}
             parts=[];chunk=[];chunk_bytes=0
             for page in pages:
@@ -156,6 +198,9 @@ if __name__=='__main__':
         stage=Path(temporary)/'data';(stage/'volumes').mkdir(parents=True)
         result=collect(config,stage)
         target=ROOT/'web/data';backup=Path(temporary)/'previous'
+        # The parcel profile is collected independently and survives a directory-only refresh.
+        if (target/'city-hall.json').exists():
+            shutil.copy2(target/'city-hall.json',stage/'city-hall.json')
         if target.exists():os.replace(target,backup)
         try:
             os.replace(stage,target)

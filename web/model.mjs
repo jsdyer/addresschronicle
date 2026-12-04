@@ -2,6 +2,7 @@ export function normalize(text){return String(text).normalize('NFKD').replace(/[
 export function searchPages(volumes, query, {mode='words',limit=200,includeSurrounding=false}={}){
   const q=normalize(query),tokens=q.split(' ').filter(Boolean);
   if(q.length<2||q.length>140||tokens.length>12)throw new Error('Enter 2–140 characters and no more than 12 words.');
+  const words=tokens.map(t=>new RegExp(`(?:^| )${t}(?: |$)`));
   const hits=[];let total=0;
   for(const volume of volumes){
     for(const page of volume.pages){
@@ -10,7 +11,7 @@ export function searchPages(volumes, query, {mode='words',limit=200,includeSurro
       for(let start=0;start<lines.length;start++){
         if(start-lastHit<3)continue;
         const snippet=lines.slice(start,start+3).join('\n').slice(0,650),n=normalize(snippet);
-        const match=mode==='phrase'?n.includes(q):tokens.every(t=>new RegExp(`(?:^| )${t}(?: |$)`).test(n));
+        const match=mode==='phrase'?n.includes(q):words.every(word=>word.test(n));
         if(!match)continue;
         lastHit=start;total++;
         if(hits.length<limit)hits.push({id:`${volume.id}:${page.leaf}:${start}`,volume_id:volume.id,year:volume.year,city:volume.city,title:volume.title,scope:volume.scope,leaf:page.leaf,reader_index:page.reader_index,printed_page:page.printed_page??null,line:start+1,snippet,query});

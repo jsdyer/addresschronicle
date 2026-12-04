@@ -56,6 +56,15 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width":320,"height":740})
+                for label,scan in [
+                    ('Montréal · 156 Notre Dame','cihm_36990/page/n159'),
+                    ('Toronto · Adam Miller','cihm_32439/page/n126'),
+                    ('Winnipeg · Boyd the baker','P000921-2-10/page/n80'),
+                ]:
+                    page.get_by_role('button',name=label).click()
+                    page.locator(f'#results a[href*="{scan}/mode/1up"]').first.wait_for()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 assert not errors, errors
                 probe = browser.new_page(viewport={"width":390,"height":844})
                 probe.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")

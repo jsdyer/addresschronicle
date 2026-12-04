@@ -1,14 +1,17 @@
 # Address Chronicle
 
-[Search historical directories](https://coolcode.ca/addresschronicle/) for a Vancouver or Halifax street, house number, person or business. Search runs on your device against real, page-indexed OCR, with direct links to original scans.
+[Search historical directories](https://coolcode.ca/addresschronicle/) for a Halifax, Montréal, Toronto, Vancouver or Winnipeg street, house number, person or business. Search runs on your device against real, page-indexed OCR, with direct links to original scans.
 
 <!-- coolcode:guide -->
-Start with a street such as Granville or Barrington, then add a number or surname. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence.
+Try 156 Notre Dame in Montréal, Adam Miller in Toronto or Boyd the baker in Winnipeg. For Halifax try Barrington and for Vancouver try Granville. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence.
 Trace Vancouver City Hall from heritage building 1697 to parcel 014-570-505. Compare two assessment years, with separate land and improvement figures and an official source for each year.
 <!-- /coolcode:guide -->
 
 ## Current collection
 
+- Montréal includes the 1842–43 and 1844–45 directories.
+- Toronto includes Anderson’s 1868–69 directory and the 1900 Toronto City Directory.
+- Winnipeg includes Henderson’s 1891 and 1899 directories.
 - Vancouver: The Elite Directory (1908), a selective social/club directory; Henderson's Greater Vancouver City Directory (1922), covering the city and surrounding municipalities.
 - Halifax: the 1860, 1861 and 1862 Provincial Wesleyan Almanacks, which include business directories and provincial material; Bards & Co's 1900 business directory, which includes Halifax, Dartmouth and many other cities.
 
@@ -26,9 +29,11 @@ A verified example: search **520 Granville** in the 1908 Vancouver edition. The 
 
 The source catalogue names each Internet Archive identifier, contributing library, source title/date/volume, reviewed edition year, OCR download URL, SHA-256 of the source XML, retrieval timestamp, page count and index parts. OCR is extracted from the published DjVu XML page/line/word structure. Printed labels come from the corresponding scandata when supplied. Historical source scans remain with Internet Archive.
 
+For Montréal, Toronto and Winnipeg the collector matches each OCR leaf to the live BookReader page list. For instance, Montréal’s 1842–43 leaf 163 opens at reader index 159, printed page 156. Four early leaves are hidden in the reader. Only visible pages enter these indexes. The 1900 Toronto scan at index 142 shows printed page 165 even though the catalogue labels it 163. That volume omits automated labels and retains the checked example. [Shopfront Diary](https://coolcode.ca/shopfrontdiary/) gives side-by-side transcriptions from these six directories.
+
 The **Browser tool · Check and publish** workflow refreshes on the **second day of each month at 08:17 UTC** and on manual dispatch. Ordinary pushes and PRs build offline. Collection validates every volume into staging before replacing the local snapshot. Download failures, oversized data or invalid page references fail collection; the previous deployed snapshot remains unchanged. Git retains previous published snapshots. The separate schedule guard protects this workflow and itself against inactivity disablement; it is not a freshness signal.
 
-Freshness endpoint: `data/status.json`, `checked_at`, suggested tolerance 40 days. It measures a successful check/index generation, not a new historic edition. Central watchdog/catalogue integration is supplied separately because this round does not authorize edits to existing repositories.
+Freshness endpoint: `data/status.json`, `checked_at`, suggested tolerance 40 days. It measures a successful check/index generation, not a new historic edition. The Vancouver parcel profile has its own check date.
 
 ## Expand or customize
 
@@ -45,7 +50,7 @@ Edit `config/collections.json`. Add an Internet Archive book with a public `Djvu
 }
 ```
 
-Do not use the example identifier literally. Use a real verified source; check its scanning order and rights before adding it. Collections support up to 50 volumes and reviewed years 1700–1930. Those bounds are operational starting points in `scripts/refresh.py`, not a claim that other editions are unavailable. `directory_leaf_ranges` optionally identifies reviewed business-directory sections using source leaf numbers; `range_evidence` records the review. Reader indexes are never renumbered when applying these filters. Filters and counts derive from the catalogue. `examples` in the same file supplies optional starting searches; visitors can search any text in the indexed collection. Add historical street-name variants as separate example searches with a source, rather than silently replacing modern names.
+For a new volume add a `reviewed_scan` object as in the Montréal entries. Record the source leaf, zero-based BookReader index and visible printed page. Set `omit_catalogue_labels` if other supplied page numbers are unreliable. Older volumes use their verified OCR sequence when this object is absent. Do not use the example identifier literally. Use a real verified source; check its scanning order and rights before adding it. Collections support up to 50 volumes and reviewed years 1700–1930. Those bounds are operational starting points in `scripts/refresh.py`, not a claim that other editions are unavailable. `directory_leaf_ranges` optionally identifies reviewed business-directory sections using source leaf numbers; `range_evidence` records the review. Reader indexes are never renumbered when applying these filters. Filters and counts derive from the catalogue. `examples` in the same file supplies optional starting searches; visitors can search any text in the indexed collection. Add historical street-name variants as separate example searches with a source, rather than silently replacing modern names.
 
 Run:
 

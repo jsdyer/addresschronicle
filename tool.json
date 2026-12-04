@@ -1,7 +1,7 @@
 {
   "id": "addresschronicle",
   "title": "Address Chronicle",
-  "description": "Search historical Vancouver and Halifax directories and trace Vancouver City Hall’s parcel assessments and heritage record.",
+  "description": "Search historic street and business directories for Halifax, Montréal, Toronto, Vancouver and Winnipeg. Open each match on its scanned page.",
   "category": "places",
   "tags": [
     "history",
@@ -9,7 +9,10 @@
     "Vancouver",
     "Halifax",
     "addresses",
-    "archives"
+    "archives",
+    "Montréal",
+    "Toronto",
+    "Winnipeg"
   ],
   "icon": "map",
   "url": "/addresschronicle/",
@@ -18,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Historical Vancouver and Halifax directory indexes come from Internet Archive. Vancouver Open Data supplies the City Hall parcel assessments and heritage building record.",
+    "detail": "Internet Archive scans supply searchable directory text for five cities. Vancouver Open Data supplies a separate City Hall assessment and heritage profile.",
     "cadence": "Monthly",
     "probes": [
       {

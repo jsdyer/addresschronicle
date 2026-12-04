@@ -76,6 +76,85 @@
         ]
       ],
       "range_evidence": "Reviewed OCR section headings and following section boundary; reader links retain the full-book scan index."
+    },
+    {
+      "id": "cihm_36990",
+      "city": "Montréal",
+      "year": 1842,
+      "title": "The Montreal Directory, 1842–43",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes a trade index. Try Notre Dame booksellers. Four preliminary OCR leaves are outside the reader.",
+      "reviewed_scan": {
+        "leaf": 163,
+        "reader_index": 159,
+        "printed_page": "156"
+      }
+    },
+    {
+      "id": "cihm_36992",
+      "city": "Montréal",
+      "year": 1844,
+      "title": "The Montreal Directory, 1844–45",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes trade listings and advertisements. The printed street numbers belong to this edition.",
+      "reviewed_scan": {
+        "leaf": 212,
+        "reader_index": 208,
+        "printed_page": "203"
+      }
+    },
+    {
+      "id": "cihm_32439",
+      "city": "Toronto",
+      "year": 1868,
+      "title": "C. E. Anderson & Co.’s Toronto City Directory, 1868–69",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Street and business listings include King Street East. Some scans show part of the facing page.",
+      "reviewed_scan": {
+        "leaf": 130,
+        "reader_index": 126,
+        "printed_page": "95"
+      }
+    },
+    {
+      "id": "torontodirec00midiuoft",
+      "city": "Toronto",
+      "year": 1900,
+      "title": "The Toronto City Directory, 1900",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes street listings and advertisements. Some archive page labels differ from the print, so check the scan.",
+      "reviewed_scan": {
+        "leaf": 142,
+        "reader_index": 142,
+        "printed_page": "165"
+      },
+      "omit_catalogue_labels": true
+    },
+    {
+      "id": "P000921-2-2",
+      "city": "Winnipeg",
+      "year": 1891,
+      "title": "Henderson’s Winnipeg City Directory, 1891",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes an index of old and new street names. The street section abbreviates some entries.",
+      "reviewed_scan": {
+        "leaf": 58,
+        "reader_index": 58,
+        "printed_page": "117"
+      }
+    },
+    {
+      "id": "P000921-2-10",
+      "city": "Winnipeg",
+      "year": 1899,
+      "title": "Henderson’s Winnipeg City Directory, 1899",
+      "edition_evidence": "Edition identified by the Internet Archive title and date. For a two-year title the selector uses the first year.",
+      "scope": "Includes a street directory. More than one business can appear under the same number.",
+      "reviewed_scan": {
+        "leaf": 80,
+        "reader_index": 80,
+        "printed_page": "97"
+      }
     }
   ],
   "examples": [
@@ -98,7 +177,22 @@
       "city": "Halifax",
       "query": "Hollis",
       "label": "Hollis Street"
+    },
+    {
+      "city": "Montréal",
+      "query": "156 Notre Dame",
+      "label": "Montréal · 156 Notre Dame"
+    },
+    {
+      "city": "Toronto",
+      "query": "Adam Miller",
+      "label": "Toronto · Adam Miller"
+    },
+    {
+      "city": "Winnipeg",
+      "query": "Boyd baker",
+      "label": "Winnipeg · Boyd the baker"
     }
   ],
-  "search_note": "Street numbering,municipal boundaries and spelling changed. Match the original city heading and context; a missing OCR match does not establish that a person or business was absent."
+  "search_note": "Street numbering, municipal boundaries and spelling changed. Match the original city heading and context; a missing OCR match does not establish that a person or business was absent."
 }
