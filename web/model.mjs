@@ -14,7 +14,10 @@ export function searchPages(volumes, query, {mode='words',limit=200,includeSurro
         const match=mode==='phrase'?n.includes(q):words.every(word=>word.test(n));
         if(!match)continue;
         lastHit=start;total++;
-        if(hits.length<limit)hits.push({id:`${volume.id}:${page.leaf}:${start}`,volume_id:volume.id,year:volume.year,city:volume.city,title:volume.title,scope:volume.scope,leaf:page.leaf,reader_index:page.reader_index,printed_page:page.printed_page??null,line:start+1,snippet,query});
+        if(hits.length<limit)hits.push({id:`${volume.id}:${page.leaf}:${start}`,volume_id:volume.id,year:volume.year,city:volume.city,title:volume.title,scope:volume.scope,leaf:page.leaf,reader_index:page.reader_index,printed_page:page.printed_page??null,line:start+1,snippet,query,
+          before:lines.slice(Math.max(0,start-3),start).join('\n').slice(-900),
+          after:lines.slice(start+3,start+6).join('\n').slice(0,900)
+        });
       }
     }
   }

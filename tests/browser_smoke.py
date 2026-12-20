@@ -1,4 +1,4 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise the built archive at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -37,7 +37,18 @@ def main():
                 page.locator("#results .card").first.wait_for()
                 assert "520 Granville" in page.locator("#results").inner_text()
                 assert "/page/n11/mode/1up" in page.locator("#results .links a").first.get_attribute("href")
+                toggle=page.locator("#results .context-switch").first
+                toggle.click()
+                assert toggle.get_attribute("aria-expanded")=="true"
+                assert page.locator("#results .neighbours:visible").count()>0
+                toggle.click()
+                assert page.locator("#results .neighbours:visible").count()==0
                 page.locator("#results button[aria-pressed]").first.click()
+                page.locator("#show-saved").click()
+                assert not page.locator("#results .neighbours").count()
+                assert page.evaluate("""!('before' in JSON.parse(localStorage.getItem('coolcode:addresschronicle:evidence'))[0])""")
+                page.locator("#back-results").click()
+                assert "520 Granville" in page.locator("#results-title").inner_text()
                 page.reload()
                 page.locator("#show-saved").click()
                 assert page.locator("#results .card").count() == 1
@@ -65,6 +76,24 @@ def main():
                     page.get_by_role('button',name=label).click()
                     page.locator(f'#results a[href*="{scan}/mode/1up"]').first.wait_for()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                # Filter only the retained matches and export the same set.
+                page.get_by_role('button',name='Montréal · 156 Notre Dame').click()
+                tab=page.locator('#timeline [data-edition="cihm_36992"]')
+                tab.click()
+                assert tab.get_attribute('aria-pressed')=='true'
+                assert page.locator('#results .card').count()>0
+                assert all('1844' in m for m in page.locator('#results .meta').all_text_contents())
+                with page.expect_download() as selected:
+                    page.locator('#export').click()
+                text=Path(selected.value.path()).read_text()
+                assert 'cihm_36992' in text and 'cihm_36990' not in text
+                page.locator('#timeline [data-edition="all"]').click()
+                page.locator('#results a[href*="cihm_36990/page/n159/"]').first.wait_for()
+                page.locator('#volumes .use-volume').first.click()
+                assert page.locator('#edition').input_value()!='all'
+                assert page.locator('#query').evaluate('node=>document.activeElement===node')
+                assert '156' not in page.url
+                assert page.evaluate("document.documentElement.scrollWidth<=window.innerWidth")
                 assert not errors, errors
                 probe = browser.new_page(viewport={"width":390,"height":844})
                 probe.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")

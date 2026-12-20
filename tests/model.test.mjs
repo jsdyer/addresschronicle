@@ -10,3 +10,15 @@ test('reviewed directory sections exclude surrounding material unless requested'
 test('limit retains truthful total and truncated flag',()=>{const r=searchPages([vol,{...vol,id:'second'}],'Granville',{limit:1});assert.equal(r.hits.length,1);assert.equal(r.total,2);assert.equal(r.truncated,true);});
 test('hostile URL identifiers and invalid index data rejected',()=>{assert.throws(()=>scanURL({volume_id:'../../evil',reader_index:1}));assert.throws(()=>validPart({schema_version:1,id:'example',pages:[{leaf:2,reader_index:-1,text:'x'}]},'example'));assert.throws(()=>searchPages([vol],'a'));});
 test('CSV escapes quotes and formula cells',()=>{const hit=searchPages([vol],'Granville').hits[0];hit.snippet='=1+1';assert.ok(exportCSV([hit]).includes('"\'=1+1"'));});
+test('reading context stays on its original page and out of exported evidence',()=>{
+  const page={...vol.pages[0],text:'outside top\n1\n2\n3\n4\n5\ntarget\n6\n7\n8\noutside bottom'};
+  const {hits:[hit]}=searchPages([{...vol,pages:[page]}],'target');
+  assert.equal(hit.before,'1\n2\n3');
+  assert.equal(hit.snippet,'4\n5\ntarget');
+  assert.equal(hit.after,'6\n7\n8');
+  assert.ok(!citation(hit).includes(hit.before));
+  assert.ok(!exportCSV([hit]).includes(hit.after));
+  const {hits:[last]}=searchPages([vol],'999 Other');
+  assert.equal(last.after,'');
+  assert.equal(last.before,'Shop name\n520 Granville Street');
+});
